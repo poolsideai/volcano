@@ -31,6 +31,8 @@ jobs:
     - name: Checkout current Volcano repository
       if: github.event.inputs.volcano-branch==''
       uses: actions/checkout@v3
+      with:
+        persist-credentials: false
 
     - name: Set TAG from release config
       run: |
@@ -46,6 +48,7 @@ jobs:
     - name: Checkout Spark repository
       uses: actions/checkout@v3
       with:
+        persist-credentials: false
         fetch-depth: 0
         repository: apache/spark
         ref: branch-3.4
